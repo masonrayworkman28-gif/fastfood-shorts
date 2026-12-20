@@ -73,3 +73,39 @@ per-slide durations from `DURS` like the others.
 
 If any step fails (a connector is down, an upload is refused), don't keep retrying: post what can be
 posted, write what failed in `log.md`, and say so in the report.
+
+## Weekly schedule
+
+| When (Mountain time) | Run | What it posts |
+|---|---|---|
+| Every day, ~4:41 pm | "Daily fast food Short" | the next part of the series |
+| Saturday, ~11:41 am | "Saturday extra Short" | one more part of the series (so Saturday has two) |
+| Saturday, ~7:36 pm | "Saturday experiment Short" | one **experiment** (below) |
+
+Runs on the same day must not clash: always `git pull` before choosing the next part number, and
+push right after writing the JSON so a later run sees it.
+
+## Saturday experiment
+
+The owner wants to find out which **other topics** get views. Once a week, post one video that is
+deliberately different from the series:
+
+- **Topic:** something that is not part of the fast food etiquette / speedrun series, but still
+  suits the same audience (teens and young adults, many on their first job). Ideas to rotate, one
+  per week, never the same twice in a row:
+  motivation for people working fast food or a first job (no invented stories); fast food kitchen
+  slang explained ("86'd", "on the fly", "in the weeds", only real, widely used terms);
+  "how a drive-thru order actually moves" explainer; common fast food myths, only ones that are
+  general and true; first-job tips (asking for days off, surviving a rush, talking to a manager);
+  a quiz or "guess the order" game; "what workers wish they knew on day one".
+  Avoid health, legal, money or medical claims, real brands, and anything you can't stand behind.
+- **Look:** a **completely new background and style**. Write a new renderer
+  `renderers/exp-<name>.js` (1080x1920, 30 fps, per-slide durations from `DURS`, first frame shows
+  the hook text). Make it look unlike `game`, `select` and `full`: different colours, layout,
+  animation and type. Draw everything in code; no copied characters, game art or music.
+- **Files:** `parts/xNN.json` + `parts/xNN-caption.txt` (x01, x02, ...), video `media/xNN.mp4`.
+  Do not number it as a part of the series and do not say "part N" in it. Title it as its own thing,
+  ending in `#shorts` on YouTube.
+- **Log:** add it to the "Experiments" table in `log.md` (date, topic, renderer, ids). On the next
+  Saturday, fill in the previous experiment's views, average watch time and skip rate, and compare
+  them with that week's series videos in the report, so the owner can see which topics work.

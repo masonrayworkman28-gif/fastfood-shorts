@@ -14,8 +14,14 @@
 | 9 | 2026-12-20 | Speedrun level 4 | game | 18120993584036203 | g9-Vl3_ecDo | How to speedrun a fast food order: Level 4 🎮 (pt 9) #shorts |
 | 10 | 2026-12-20 | 5 kinds of drive-thru customers | select | 18031342301924390 | DrjaM3Oz8ck | The 5 kinds of drive-thru customers 🚗 Which one are you? (pt 10) #shorts |
 
+| test | 2026-12-20 | private upload test (safe to delete) | - | - | F49ks19sbOk | Upload test (private) - safe to delete |
+
 Notes
 - Parts 1-5 and 7 on Instagram have an AI voiceover; part 6 on Instagram is the owner's own silent cut.
 - Part 10 teased "worker classes" as part 11.
 - Parts 8-10 were uploaded to YouTube by the owner from the app; titles were set afterwards.
-| test | 2026-12-20 | private upload test (safe to delete) | - | - | F49ks19sbOk | Upload test (private) - safe to delete |
+
+# Experiments
+
+| # | Posted | Topic | Renderer | Instagram media id | YouTube video id | Results a week later (views / avg watch / skip) |
+|---|---|---|---|---|---|---|
