@@ -9,7 +9,8 @@ from kokoro_onnx import Kokoro
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.environ.get('MODELS', os.path.join(ROOT, 'models'))
-VOICE, SPEED, LEAD, TAIL, MIN, FPS = 'am_michael', 1.1, 0.15, 0.45, 1.7, 30
+VOICE, LEAD, MIN, FPS = 'am_michael', 0.15, 1.7, 30
+SPEED = float(os.environ.get('SPEED', '1.1')); TAIL = float(os.environ.get('TAIL', '0.45'))
 # How some on-screen text should be read aloud.
 SAY = {'xX_ShadowSlayer_Xx': 'Shadow Slayer', 'drive-thru': 'drive through',
        '$100 bill': 'hundred dollar bill', '$5 order': 'five dollar order'}
