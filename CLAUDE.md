@@ -1,0 +1,75 @@
+# Fast food Shorts: how this channel runs
+
+This repo makes and posts short vertical videos (YouTube Shorts and Instagram Reels) for a
+channel about fast food etiquette and what it's like working in fast food, told by someone who
+works there now (since about April 2026). Read `channel.md` and `voice.md` before writing anything.
+
+The owner chose **fully automatic daily posting**: a scheduled session makes the next part and
+posts it to both platforms without asking first. TikTok is posted by the owner by hand.
+
+## Content rules (these matter more than the schedule)
+
+- Voice: "honest insider". Calm, funny, never hateful to customers. Every "don't do this" comes with
+  why it helps the customer too.
+- Never invent personal stories, numbers, quotes or events and present them as the owner's.
+  General, widely true tips only.
+- If a tip is not true at every chain (fees, codes, kiosks, change for big bills, fry wait),
+  say "some stores" or "lots of stores", never "we always".
+- Never name or show a real chain, store, logo, coworker or customer.
+- Don't repeat a tip already used: check `tips-used.md` and add the new ones after posting.
+- Vary the format. YouTube does not pay channels whose videos are mass-produced or repetitive, so
+  don't make the same template every day. Rotate formats (see below) and change the theme colours.
+- No copyrighted music, characters or game art. Everything is drawn in code.
+
+## What the stats have shown so far (Dec 2026)
+
+- The speedrun / video-game format is the best performer on both platforms.
+- About half of viewers leave in the first 3 seconds. The **first frame must already show the hook
+  text** (`"instant": true` on slide 1). A bold claim or a "which one are you?" question works
+  best: part 9's "You're probably ordering wrong." cut Instagram skips from 55% to 41%.
+- Shorter is better. Aim for 25-35 seconds, 10-14 slides.
+- End with a reason to follow ("Follow for level 5", "Worker classes are next") and a comment
+  prompt.
+- Nobody has followed yet: comment prompts and series hooks matter.
+
+## Formats (renderers)
+
+| renderer | look | use for | example |
+|---|---|---|---|
+| `game` | neon side-scroller, power-ups, boss (`"boss": true` clock, `"phone"`, `"bill"`), bonus level | "Speedrun level N" tip lists | `parts/pt09.json` |
+| `select` | bright arcade character-select, class cards with stats and tiers | "N kinds of ...", "which one are you?" | `parts/pt10.json` |
+| `full` | dark text cards, soda-cup mascot reacting, scene strip | "things that make workers go ...really?" | `parts/pt05.json` |
+
+Slide text: `<br>` breaks lines, `*word*` highlights. Keep each line short so it fits.
+`game` theme keys: accent, sky[3], sun[2], stripe, far, near, ground, moon, levelName, bossName.
+New renderers are welcome when a format is getting stale; keep frames 1080x1920 at 30 fps and read
+per-slide durations from `DURS` like the others.
+
+## Daily routine (what the scheduled session does)
+
+1. `bin/setup.sh` (installs the voice and downloads its model).
+2. Read `log.md`, `tips-used.md`, and the last few `parts/*.json`.
+3. Pull stats with the Windsor.ai connector (`get_connectors` gives the account ids):
+   YouTube `video`, `video_title`, `video_view_count`, `video_like_count`, `subscriber_count`;
+   Instagram `media_id`, `media_caption`, `media_views`, `media_reel_avg_watch_time`,
+   `media_reel_skip_rate`, `followers_count`. The free plan only reads the last 30 days.
+4. Write the next part `parts/ptNN.json` and `parts/ptNN-caption.txt` (+ YouTube title in `log.md`).
+   Pick the format from what the stats show; continue a series if the last part teased one.
+5. `bin/make.sh parts/ptNN.json`, then **look at** `build/ptNN/contact.jpg` and fix any text that
+   overflows, overlaps or runs together before posting.
+6. `git add parts media log.md tips-used.md && git commit && git push origin main`, so the video
+   has a public link: `https://raw.githubusercontent.com/masonrayworkman28-gif/fastfood-shorts/main/media/ptNN.mp4`.
+7. Instagram: `instagram_upload_video` gives an upload link; send the file with
+   `curl -F file=@media/ptNN.mp4 <link>` (the host `mcp.windsor.ai` must be allowed), then
+   `instagram_create_video_post` with the link it returns and the caption, `share_to_feed: true`.
+   If the post call times out, wait 2 minutes and check `get_action_history` before trying again,
+   so it is never posted twice.
+8. YouTube: `youtube_upload_video` with the raw GitHub link above, `privacy_status: public`,
+   `made_for_kids: false`, a title ending in `(pt NN) #shorts`, and a short description.
+   (Windsor's own media links are refused by YouTube's upload; the GitHub link is the one to use.)
+9. Add the part to `log.md` (date, topic, format, Instagram media id, YouTube video id) and its tips
+   to `tips-used.md`; commit and push.
+10. Finish with a short report: what was posted, links, and the latest stats in one table.
+
+If any step fails (a connector is down, an upload is refused), don't keep retrying: post what can be
+posted, write what failed in `log.md`, and say so in the report.

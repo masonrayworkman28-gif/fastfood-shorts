@@ -1,0 +1,13 @@
+[
+ ["*Part 3:*<br>drive-thru<br>etiquette.", "BEHIND THE COUNTER", "burger"],
+ ["Wait for us<br>to *greet you*<br>first.", "TIP 1 OF 5", "greet"],
+ ["We might still be<br>taking the<br>*last order.*", "TIP 1 OF 5", "greet"],
+ ["*Turn your music down*<br>at the speaker.", "TIP 2 OF 5", "music"],
+ ["We hear it<br>*in our headset.*", "TIP 2 OF 5", "music"],
+ ["Big order?<br>Say *how many meals*<br>up front.", "TIP 3 OF 5", "bigorder"],
+ ["*Check the screen*<br>while you order.", "TIP 4 OF 5", "screen"],
+ ["It's the fastest way<br>to *catch a mistake.*", "TIP 4 OF 5", "screen"],
+ ["Have your<br>*payment ready*<br>at the window.", "TIP 5 OF 5", "money"],
+ ["Workers, what<br>should be in<br>*part 4?*", "COMMENT BELOW", "comment"],
+ ["Follow for more from<br>*behind the counter.*", "FOLLOW", "burger"]
+]

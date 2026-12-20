@@ -1,0 +1,136 @@
+{
+ "renderer": "game",
+ "theme": {
+  "accent": "#3df5ff",
+  "sky": [
+   "#020b1f",
+   "#0a2a4a",
+   "#0f5a6b"
+  ],
+  "sun": [
+   "#e8f6ff",
+   "#7fd4ff"
+  ],
+  "stripe": "#0a2a4a",
+  "far": "#12305a",
+  "near": "#0a1a33",
+  "ground": "#06101f",
+  "moon": true,
+  "levelName": "LEVEL 2"
+ },
+ "slides": [
+  {
+   "t": "*Speedrun*<br>Level 2.",
+   "tag": "PART 7",
+   "mood": "cool",
+   "punch": true,
+   "sticker": "🎮",
+   "ready": true
+  },
+  {
+   "t": "Ordering for<br>the squad?<br>*One voice.*",
+   "tag": "POWER-UP 1/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🎤",
+    "label": "ONE VOICE"
+   }
+  },
+  {
+   "t": "Not five friends<br>*yelling at the speaker.*",
+   "tag": "POWER-UP 1/5",
+   "mood": "shock",
+   "sticker": "😵"
+  },
+  {
+   "t": "Order name?<br>*Make it easy*<br>to call out.",
+   "tag": "POWER-UP 2/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🏷️",
+    "label": "EASY NAME"
+   }
+  },
+  {
+   "t": "We *will* yell<br>“xX_ShadowSlayer_Xx”<br>across the lobby.",
+   "tag": "POWER-UP 2/5",
+   "mood": "shock",
+   "punch": true,
+   "sticker": "💀"
+  },
+  {
+   "t": "*Keep your receipt.*<br>Your order number<br>is on it.",
+   "tag": "POWER-UP 3/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🧾",
+    "label": "ORDER NUMBER"
+   }
+  },
+  {
+   "t": "Self-serve drinks?<br>*Fill yours*<br>while you wait.",
+   "tag": "POWER-UP 4/5",
+   "mood": "cool",
+   "power": {
+    "icon": "🥤",
+    "label": "MULTITASK"
+   }
+  },
+  {
+   "t": "Same order<br>every time?<br>*Save it in the app.*",
+   "tag": "POWER-UP 5/5",
+   "mood": "happy",
+   "power": {
+    "icon": "⭐",
+    "label": "FAVORITES"
+   }
+  },
+  {
+   "t": "Final boss:<br>the *group chat*<br>*order.*",
+   "tag": "BOSS LEVEL",
+   "mood": "shock",
+   "punch": true,
+   "boss": "phone",
+   "sticker": "📱"
+  },
+  {
+   "t": "Collect everyone's order<br>*before* you pull up.",
+   "tag": "BOSS LEVEL",
+   "mood": "cool",
+   "boss": "phone"
+  },
+  {
+   "t": "*Bonus level:*<br>late-night run<br>on foot?",
+   "tag": "BONUS LEVEL",
+   "mood": "shock",
+   "bonus": "night",
+   "sticker": "🌙"
+  },
+  {
+   "t": "Lots of stores<br>*can't serve walk-ups*<br>at the drive-thru.",
+   "tag": "BONUS LEVEL",
+   "mood": "side",
+   "bonus": "night"
+  },
+  {
+   "t": "Check if the<br>*lobby's open* first.",
+   "tag": "BONUS LEVEL",
+   "mood": "cool",
+   "bonus": "night"
+  },
+  {
+   "t": "Workers, what's<br>in *level 3?*",
+   "tag": "COMMENT BELOW",
+   "mood": "happy",
+   "sticker": "💬"
+  },
+  {
+   "t": "Follow for<br>*level 3.*",
+   "tag": "GG",
+   "mood": "cool",
+   "end": true,
+   "confetti": true,
+   "punch": true
+  }
+ ]
+}

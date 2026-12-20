@@ -1,0 +1,17 @@
+[
+ {"t":"*Part 5.*","tag":"BEHIND THE COUNTER","scene":"burger","mood":"happy","punch":true},
+ {"t":"Things that make<br>every worker go<br>*“…really?”*","tag":"BEHIND THE COUNTER","scene":"burger","mood":"side","sticker":"😐"},
+ {"t":"Ordering from a<br>*secret menu*<br>you saw online?","tag":"TIP 1 OF 5","scene":"secret","mood":"shock","punch":true,"sticker":"🤫"},
+ {"t":"We might not<br>know it. Tell us<br>*what's in it.*","tag":"TIP 1 OF 5","scene":"secret","mood":"happy"},
+ {"t":"*Honking*<br>in the drive-thru line?","tag":"TIP 2 OF 5","scene":"honk","mood":"shock","punch":true,"sticker":"📢"},
+ {"t":"We hear it.<br>The line still<br>*moves the same.*","tag":"TIP 2 OF 5","scene":"honk","mood":"side"},
+ {"t":"Two lanes<br>*merging?*","tag":"TIP 3 OF 5","scene":"merge","mood":"happy"},
+ {"t":"*Take turns.*<br>One from each side.","tag":"TIP 3 OF 5","scene":"merge","mood":"cool","sticker":"😎"},
+ {"t":"*“My cousin*<br>*works here.”*","tag":"TIP 4 OF 5","scene":"cousin","mood":"laugh","punch":true,"sticker":"😂"},
+ {"t":"Love that for you.<br>Still *full price.*","tag":"TIP 4 OF 5","scene":"cousin","mood":"cool"},
+ {"t":"Something wrong<br>with your food?<br>*Tell us right away.*","tag":"TIP 5 OF 5","scene":"lastbite","mood":"happy"},
+ {"t":"Not after<br>the *last bite.*","tag":"TIP 5 OF 5","scene":"lastbite","mood":"side","punch":true,"sticker":"👀"},
+ {"t":"We *want* to fix it.<br>Just give us<br>the chance.","tag":"REAL TALK","scene":"thanks","mood":"love"},
+ {"t":"Workers, what<br>would *you* add?","tag":"COMMENT BELOW","scene":"comment","mood":"happy","sticker":"💬"},
+ {"t":"Follow for more from<br>*behind the counter.*","tag":"FOLLOW","scene":"burger","mood":"laugh","confetti":true}
+]

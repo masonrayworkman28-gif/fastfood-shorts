@@ -1,0 +1,127 @@
+{
+ "renderer": "game",
+ "theme": {
+  "accent": "#7dff4a",
+  "sky": [
+   "#1a0b2e",
+   "#6b2a5a",
+   "#ff8a3d"
+  ],
+  "sun": [
+   "#ffe066",
+   "#ff6b3d"
+  ],
+  "stripe": "#5a2448",
+  "far": "#3a1640",
+  "near": "#220c2a",
+  "ground": "#140818",
+  "moon": false,
+  "levelName": "LEVEL 3",
+  "bossName": "BOSS: FRESH FRIES"
+ },
+ "slides": [
+  {
+   "t": "*Speedrun*<br>Level 3:<br>*hard mode.*",
+   "tag": "PART 8",
+   "mood": "cool",
+   "punch": true,
+   "sticker": "🎮",
+   "ready": true
+  },
+  {
+   "t": "Want extra sauce?<br>*Ask when you order.*",
+   "tag": "POWER-UP 1/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🥫",
+    "label": "SAUCE CALL"
+   }
+  },
+  {
+   "t": "Not at the window<br>while the *line waits.*",
+   "tag": "POWER-UP 1/5",
+   "mood": "side"
+  },
+  {
+   "t": "*Pull up close*<br>to the speaker.",
+   "tag": "POWER-UP 2/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🔊",
+    "label": "CLOSE RANGE"
+   }
+  },
+  {
+   "t": "We can actually<br>*hear you.*",
+   "tag": "POWER-UP 2/5",
+   "mood": "laugh",
+   "sticker": "👂"
+  },
+  {
+   "t": "Got a rewards code?<br>*Read it out*<br>at the speaker.",
+   "tag": "POWER-UP 3/5",
+   "mood": "cool",
+   "power": {
+    "icon": "🎟️",
+    "label": "CODE FIRST"
+   }
+  },
+  {
+   "t": "Mobile order?<br>*Pick the right*<br>*pickup spot.*",
+   "tag": "POWER-UP 4/5",
+   "mood": "happy",
+   "power": {
+    "icon": "📍",
+    "label": "PICKUP SPOT"
+   }
+  },
+  {
+   "t": "We bring it<br>*where you picked.*",
+   "tag": "POWER-UP 4/5",
+   "mood": "cool"
+  },
+  {
+   "t": "Check the app<br>for *deals* first.",
+   "tag": "POWER-UP 5/5",
+   "mood": "happy",
+   "power": {
+    "icon": "💸",
+    "label": "APP DEALS"
+   }
+  },
+  {
+   "t": "They often beat<br>*the menu board.*",
+   "tag": "POWER-UP 5/5",
+   "mood": "love",
+   "sticker": "🤑"
+  },
+  {
+   "t": "Final boss:<br>*fresh fries.*",
+   "tag": "BOSS LEVEL",
+   "mood": "shock",
+   "punch": true,
+   "boss": true,
+   "sticker": "🍟"
+  },
+  {
+   "t": "Totally fine to ask.<br>Just know it's<br>*a few extra minutes.*",
+   "tag": "BOSS LEVEL",
+   "mood": "cool",
+   "boss": true
+  },
+  {
+   "t": "Workers, what's<br>in *level 4?*",
+   "tag": "COMMENT BELOW",
+   "mood": "happy",
+   "sticker": "💬"
+  },
+  {
+   "t": "Follow for<br>*level 4.*",
+   "tag": "GG",
+   "mood": "cool",
+   "end": true,
+   "confetti": true,
+   "punch": true
+  }
+ ]
+}

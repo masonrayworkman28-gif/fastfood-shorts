@@ -1,0 +1,20 @@
+# Posting log
+
+| Part | Posted | Topic | Format | Instagram media id | YouTube video id | YouTube title |
+|---|---|---|---|---|---|---|
+| intro | 2026-12-17 | Why I'm making this channel | text cards | 18062001098811123 | HAsvEUKbmvg | fast food workers deserve more credit and I'm here to show you why |
+| 1 | 2026-12-20 | 5 things workers wish you knew | text cards | 18123740068785183 | (not on YouTube) | |
+| 2 | 2026-12-19 | 5 more things | text + scene strip | 18133279777914404 | em5i2H4z5YE | Things fast food workers wish you knew (pt 2) #shorts #fastfood |
+| 3 | 2026-12-19 | Drive-thru etiquette | text + scene strip | 18016660511989507 | FgmM-SIA-gQ | Drive-thru etiquette: what fast food workers wish you knew (pt 3) #shorts |
+| 4 | 2026-12-19 | Things every worker notices | text + scene strip | 18157937233544912 | c7XVXgnyAMA | Things every fast food worker notices (pt 4) #shorts #fastfood |
+| 5 | 2026-12-20 | Things that make workers go "...really?" | full | 18052861859832794 | TW9oJKHkl7Q | Things that make fast food workers go "…really?" (pt 5) #shorts |
+| 6 | 2026-12-20 | Speedrun level 1 | game | 18034455101948535 | hl6DBZ-SLWY | How to speedrun a fast food order 🎮 (pt 6) #shorts |
+| 7 | 2026-12-20 | Speedrun level 2 | game | 18489051586113721 | u89ls7mF5LE | How to speedrun a fast food order: Level 2 🎮 (pt 7) #shorts |
+| 8 | 2026-12-20 | Speedrun level 3 | game | 18151275040573289 | cdV9v5SyuSY | How to speedrun a fast food order: Level 3 🎮 (pt 8) #shorts |
+| 9 | 2026-12-20 | Speedrun level 4 | game | 18120993584036203 | g9-Vl3_ecDo | How to speedrun a fast food order: Level 4 🎮 (pt 9) #shorts |
+| 10 | 2026-12-20 | 5 kinds of drive-thru customers | select | 18031342301924390 | DrjaM3Oz8ck | The 5 kinds of drive-thru customers 🚗 Which one are you? (pt 10) #shorts |
+
+Notes
+- Parts 1-5 and 7 on Instagram have an AI voiceover; part 6 on Instagram is the owner's own silent cut.
+- Part 10 teased "worker classes" as part 11.
+- Parts 8-10 were uploaded to YouTube by the owner from the app; titles were set afterwards.

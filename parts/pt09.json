@@ -1,0 +1,122 @@
+{
+ "renderer": "game",
+ "theme": {
+  "accent": "#ff8a00",
+  "sky": [
+   "#0b2a6b",
+   "#2f7fd9",
+   "#8fd3ff"
+  ],
+  "sun": [
+   "#fff6b0",
+   "#ffd23d"
+  ],
+  "stripe": "#1f4f9a",
+  "far": "#173a78",
+  "near": "#0e2552",
+  "ground": "#0a1838",
+  "moon": false,
+  "levelName": "LEVEL 4",
+  "bossName": "BOSS: $100 BILL"
+ },
+ "slides": [
+  {
+   "t": "You're probably<br>*ordering wrong.*",
+   "tag": "PART 9",
+   "mood": "shock",
+   "sticker": "😳",
+   "ready": true,
+   "instant": true
+  },
+  {
+   "t": "*Speedrun*<br>Level 4. Go.",
+   "tag": "PART 9",
+   "mood": "cool",
+   "sticker": "🎮"
+  },
+  {
+   "t": "*Window down*<br>before you pull up.",
+   "tag": "POWER-UP 1/5",
+   "mood": "happy",
+   "power": {
+    "icon": "🪟",
+    "label": "WINDOW DOWN"
+   }
+  },
+  {
+   "t": "Done ordering?<br>Say *“that's it.”*",
+   "tag": "POWER-UP 2/5",
+   "mood": "happy",
+   "power": {
+    "icon": "✅",
+    "label": "THAT'S IT"
+   }
+  },
+  {
+   "t": "Or we'll keep asking<br>*“anything else?”*",
+   "tag": "POWER-UP 2/5",
+   "mood": "laugh",
+   "sticker": "🔁"
+  },
+  {
+   "t": "When we read it back,<br>*actually listen.*",
+   "tag": "POWER-UP 3/5",
+   "mood": "cool",
+   "power": {
+    "icon": "👂",
+    "label": "READ-BACK"
+   }
+  },
+  {
+   "t": "Easiest time<br>to *fix a mistake.*",
+   "tag": "POWER-UP 3/5",
+   "mood": "happy"
+  },
+  {
+   "t": "At the window?<br>*Line yours up* with ours.",
+   "tag": "POWER-UP 4/5",
+   "mood": "happy",
+   "power": {
+    "icon": "📏",
+    "label": "LINE IT UP"
+   }
+  },
+  {
+   "t": "Lobby packed?<br>Use the *kiosk*<br>if there is one.",
+   "tag": "POWER-UP 5/5",
+   "mood": "cool",
+   "power": {
+    "icon": "🖥️",
+    "label": "KIOSK"
+   }
+  },
+  {
+   "t": "Final boss:<br>a *$100 bill*<br>for a $5 order.",
+   "tag": "BOSS LEVEL",
+   "mood": "shock",
+   "punch": true,
+   "boss": "bill",
+   "sticker": "💸"
+  },
+  {
+   "t": "We might not have<br>*that much change.*",
+   "tag": "BOSS LEVEL",
+   "mood": "side",
+   "boss": "bill"
+  },
+  {
+   "t": "Workers, what's<br>in *level 5?*",
+   "tag": "COMMENT BELOW",
+   "mood": "happy",
+   "sticker": "💬"
+  },
+  {
+   "t": "Follow so you<br>don't miss *level 5.*",
+   "tag": "GG",
+   "mood": "cool",
+   "end": true,
+   "confetti": true,
+   "punch": true
+  }
+ ]
+}

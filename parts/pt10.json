@@ -1,0 +1,141 @@
+{
+ "renderer": "select",
+ "classes": [
+  {
+   "name": "SPEEDRUNNER",
+   "icon": "🏎️",
+   "color": "#3ec4ff",
+   "tier": "S",
+   "tierColor": "#ff2e88",
+   "speed": 96,
+   "patience": 80,
+   "chaos": 5
+  },
+  {
+   "name": "MENU READER",
+   "icon": "📖",
+   "color": "#b388ff",
+   "tier": "C",
+   "tierColor": "#8a7a66",
+   "speed": 12,
+   "patience": 70,
+   "chaos": 30
+  },
+  {
+   "name": "COUPON WIZARD",
+   "icon": "🧙",
+   "color": "#7be07b",
+   "tier": "B",
+   "tierColor": "#3C7DD9",
+   "speed": 40,
+   "patience": 60,
+   "chaos": 65
+  },
+  {
+   "name": "“WHAT'S GOOD?”",
+   "icon": "🎲",
+   "color": "#ffb36b",
+   "tier": "A",
+   "tierColor": "#3ec46d",
+   "speed": 50,
+   "patience": 90,
+   "chaos": 35
+  },
+  {
+   "name": "SAUCE COLLECTOR",
+   "icon": "🥫",
+   "color": "#ff8a8a",
+   "tier": "B",
+   "tierColor": "#3C7DD9",
+   "speed": 60,
+   "patience": 55,
+   "chaos": 75
+  }
+ ],
+ "slides": [
+  {
+   "t": "There are only<br>*5 kinds* of<br>drive-thru customers.",
+   "tag": "PART 10",
+   "instant": true,
+   "sticker": "🚗"
+  },
+  {
+   "t": "Which one<br>*are you?*",
+   "tag": "PART 10",
+   "punch": true,
+   "sticker": "👀"
+  },
+  {
+   "t": "*The Speedrunner.*<br>Knows the order.<br>Card ready.",
+   "tag": "CLASS 1/5",
+   "cls": 0
+  },
+  {
+   "t": "Workers<br>*love you.*",
+   "tag": "CLASS 1/5",
+   "cls": 0,
+   "sticker": "💖"
+  },
+  {
+   "t": "*The Menu Reader.*<br>Reads the whole menu<br>at the speaker.",
+   "tag": "CLASS 2/5",
+   "cls": 1
+  },
+  {
+   "t": "Look it over<br>*while you're in line.*",
+   "tag": "CLASS 2/5",
+   "cls": 1,
+   "tip": true
+  },
+  {
+   "t": "*The Coupon Wizard.*<br>Four coupons.<br>Two expired.",
+   "tag": "CLASS 3/5",
+   "cls": 2,
+   "sticker": "🪄"
+  },
+  {
+   "t": "Check the dates<br>*before you pull up.*",
+   "tag": "CLASS 3/5",
+   "cls": 2,
+   "tip": true
+  },
+  {
+   "t": "*“What's good here?”*<br>Asks us<br>for a pick.",
+   "tag": "CLASS 4/5",
+   "cls": 3
+  },
+  {
+   "t": "Honestly? *We like that.*<br>Just maybe<br>not at rush hour.",
+   "tag": "CLASS 4/5",
+   "cls": 3,
+   "tip": true,
+   "sticker": "😄"
+  },
+  {
+   "t": "*The Sauce Collector.*<br>Asks for<br>twelve sauces.",
+   "tag": "CLASS 5/5",
+   "cls": 4,
+   "punch": true,
+   "sticker": "😳"
+  },
+  {
+   "t": "Some stores<br>*charge for extras.*<br>Ask when you order.",
+   "tag": "CLASS 5/5",
+   "cls": 4,
+   "tip": true
+  },
+  {
+   "t": "Comment your class.<br>*Be honest.*",
+   "tag": "COMMENT BELOW",
+   "cls": "all",
+   "sticker": "💬"
+  },
+  {
+   "t": "Follow. *Worker classes*<br>are next.",
+   "tag": "PART 11 SOON",
+   "cls": "all",
+   "confetti": true,
+   "punch": true
+  }
+ ]
+}

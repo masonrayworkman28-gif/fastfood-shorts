@@ -1,0 +1,20 @@
+[
+ ["*Part 4.*", "BEHIND THE COUNTER", "burger"],
+ ["Things customers do<br>that every worker<br>*notices.*", "BEHIND THE COUNTER", "burger"],
+ ["*Don't snap*<br>your fingers at us.", "TIP 1 OF 5", "snap"],
+ ["Or whistle.<br>Or yell *“hey!”*", "TIP 1 OF 5", "snap"],
+ ["*“Excuse me”*<br>works every time.", "TIP 1 OF 5", "snap"],
+ ["*Be patient*<br>with the new person.", "TIP 2 OF 5", "newbie"],
+ ["Everyone had<br>a *first week.*", "TIP 2 OF 5", "newbie"],
+ ["Yelling at them<br>won't make it<br>*go faster.*", "TIP 2 OF 5", "newbie"],
+ ["Waiting on your food?<br>*Step back* from<br>the counter.", "TIP 3 OF 5", "pickup"],
+ ["We need room<br>to *call orders out.*", "TIP 3 OF 5", "pickup"],
+ ["Done eating?<br>*Toss your trash.*", "TIP 4 OF 5", "trash"],
+ ["Somebody cleans<br>that table.<br>*It's us.*", "TIP 4 OF 5", "trash"],
+ ["*“It's just*<br>*fast food.”*", "TIP 5 OF 5", "nonstop"],
+ ["We know. Now try<br>making it *nonstop*<br>for a *whole shift.*", "TIP 5 OF 5", "nonstop"],
+ ["*And honestly?*", "REAL TALK", "thanks"],
+ ["Most of us<br>*like* helping you.<br>Help us out too.", "REAL TALK", "thanks"],
+ ["Workers, what<br>would *you* add?", "COMMENT BELOW", "comment"],
+ ["Follow for more from<br>*behind the counter.*", "FOLLOW", "burger"]
+]

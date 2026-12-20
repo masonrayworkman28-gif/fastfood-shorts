@@ -1,0 +1,18 @@
+[
+ {"t":"How to *speedrun*<br>a fast food order.","tag":"PART 6","mood":"cool","punch":true,"sticker":"🎮"},
+ {"t":"From someone<br>who *works there.*","tag":"PART 6","mood":"happy"},
+ {"t":"*Order ahead*<br>on the app.","tag":"POWER-UP 1/5","mood":"happy","power":{"icon":"📱","label":"APP ORDER"}},
+ {"t":"Skip the speaker<br>and the *menu panic.*","tag":"POWER-UP 1/5","mood":"cool"},
+ {"t":"Order by<br>the *number.*","tag":"POWER-UP 2/5","mood":"happy","power":{"icon":"3️⃣","label":"COMBO NUMBER"}},
+ {"t":"“Number 3, large,<br>*lemonade.*” Done.","tag":"POWER-UP 2/5","mood":"cool","sticker":"⚡"},
+ {"t":"Rolling with friends?<br>*One person pays.*","tag":"POWER-UP 3/5","mood":"happy","power":{"icon":"👥","label":"ONE CARD"}},
+ {"t":"*Split it later*<br>on your phone.","tag":"POWER-UP 3/5","mood":"cool"},
+ {"t":"*Tap to pay.*","tag":"POWER-UP 4/5","mood":"happy","punch":true,"power":{"icon":"💳","label":"TAP TO PAY"}},
+ {"t":"Way faster than<br>*counting coins.*","tag":"POWER-UP 4/5","mood":"happy","sticker":"🪙"},
+ {"t":"*Dodge the rush.*","tag":"POWER-UP 5/5","mood":"shock","power":{"icon":"⏰","label":"OFF-PEAK"}},
+ {"t":"Lunch, dinner, and<br>right after school<br>are *boss fights.*","tag":"BOSS LEVEL","mood":"shock","punch":true,"boss":true,"sticker":"😤"},
+ {"t":"*Bonus level:*<br>drive-thru wrapped<br>around the building?","tag":"BONUS LEVEL","mood":"shock","bonus":true,"sticker":"🌀"},
+ {"t":"Walking inside is<br>*sometimes faster.*","tag":"BONUS LEVEL","mood":"cool","bonus":true},
+ {"t":"Workers, drop your<br>*speedrun tips.*","tag":"COMMENT BELOW","mood":"happy","sticker":"💬"},
+ {"t":"Follow for<br>*part 7.*","tag":"GG","mood":"cool","end":true,"confetti":true,"punch":true}
+]
