@@ -2,7 +2,7 @@
 
 This repo makes and posts short vertical videos (YouTube Shorts and Instagram Reels) for a
 channel about fast food etiquette and what it's like working in fast food, told by someone who
-works there now (since about April 2026). Read `channel.md` and `voice.md` before writing anything.
+works there now (about 8 months as of December 2026). Read `channel.md` and `voice.md` before writing anything.
 
 The owner chose **fully automatic daily posting**: a scheduled session makes the next part and
 posts it to both platforms without asking first. TikTok is posted by the owner by hand.

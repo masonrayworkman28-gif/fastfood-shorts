@@ -18,3 +18,4 @@ Notes
 - Parts 1-5 and 7 on Instagram have an AI voiceover; part 6 on Instagram is the owner's own silent cut.
 - Part 10 teased "worker classes" as part 11.
 - Parts 8-10 were uploaded to YouTube by the owner from the app; titles were set afterwards.
+| test | 2026-12-20 | private upload test (safe to delete) | - | - | F49ks19sbOk | Upload test (private) - safe to delete |
