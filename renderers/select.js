@@ -6,6 +6,8 @@ const path = require('path');
 
 const RAW = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const slides = RAW.slides, CLASSES = RAW.classes;
+// optional theme: bg[2], dots, accent, header, stats[3] (labels for speed/patience/chaos), ask (end-card line)
+const TH = Object.assign({ bg: ['#ffd84a', '#ff9b1a'], base: '#ffc21a', dots: '#ff9d00', accent: '#ff2e88', header: 'SELECT YOUR CUSTOMER', stats: ['SPEED', 'PATIENCE', 'CHAOS'], ask: 'COMMENT YOUR CLASS' }, RAW.theme || {});
 const OUT = process.argv[3];
 const COVER = process.argv.includes('--cover');
 const FPS = 30;
@@ -17,7 +19,7 @@ const TOTAL = COVER ? 1 : t0, N = COVER ? 1 : Math.round(TOTAL * FPS);
 const clsStart = CLASSES.map((_, k) => { const s = slides.find(x => x.cls === k); return s ? s.start : 1e9; });
 
 const html = `<!DOCTYPE html><html><head><style>
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#ffc21a}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:${TH.base}}
 body{font-family:'Inter Display','Inter','Noto Color Emoji',sans-serif}
 #bg,#fx{position:absolute;left:0;top:0}
 #stage{position:absolute;inset:0}
@@ -26,7 +28,7 @@ body{font-family:'Inter Display','Inter','Noto Color Emoji',sans-serif}
 #wrap{position:absolute;left:56px;right:56px;top:300px;height:470px;display:flex;align-items:center;justify-content:center;background:#fff;border:10px solid #1a1033;border-radius:36px;box-shadow:14px 16px 0 #1a1033}
 #t{white-space:nowrap;font-weight:900;font-size:100px;line-height:1.1;text-align:center;letter-spacing:-1px;color:#1a1033}
 #t .w{display:inline-block}
-#t .h{color:#ff2e88;margin:0 .08em}
+#t .h{color:${TH.accent};margin:0 .08em}
 #stk{position:absolute;font-size:118px;left:880px;top:220px;z-index:3;filter:drop-shadow(6px 8px 0 #1a1033)}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
 </style></head><body>
@@ -40,7 +42,7 @@ body{font-family:'Inter Display','Inter','Noto Color Emoji',sans-serif}
 <div id="flash"></div>
 <script>
 const C=${JSON.stringify(CLASSES)}, CS=${JSON.stringify(clsStart)};
-const INK='#1a1033', PINK='#ff2e88';
+const INK='#1a1033', PINK=${JSON.stringify(TH.accent)}, TH=${JSON.stringify(TH)};
 const cl=x=>Math.max(0,Math.min(1,x));
 const eob=(x,c1=1.7)=>{const c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
 const mono=(x,y,s,size,fill,anchor='start')=>'<text x="'+x+'" y="'+y+'" font-family="JetBrains Mono" font-weight="800" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'">'+s+'</text>';
@@ -71,13 +73,13 @@ function card(k,x,y,w,h,revealed,sel,t){
 window.frame=function(st){
   const t=st.t; let s='';
   // background: halftone + moving stripes
-  s+='<defs><pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="translate('+((t*24)%36)+','+((t*24)%36)+')"><circle cx="9" cy="9" r="6" fill="#ff9d00" opacity=".55"/></pattern>'
-    +'<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9b1a"/></linearGradient></defs>';
+  s+='<defs><pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="translate('+((t*24)%36)+','+((t*24)%36)+')"><circle cx="9" cy="9" r="6" fill="'+TH.dots+'" opacity=".55"/></pattern>'
+    +'<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+TH.bg[0]+'"/><stop offset="1" stop-color="'+TH.bg[1]+'"/></linearGradient></defs>';
   s+='<rect width="1080" height="1920" fill="url(#g)"/><rect width="1080" height="1920" fill="url(#dots)"/>';
   const off=(t*70)%160; for(let i=-2;i<16;i++){ const x=i*160+off; s+='<polygon points="'+x+',800 '+(x+70)+',800 '+(x-330)+',1920 '+(x-400)+',1920" fill="#fff" opacity=".13"/>'; }
   // header banner
   const blink=Math.floor(t*2.5)%2===0;
-  s+='<rect x="0" y="70" width="1080" height="130" fill="'+INK+'"/>'+mono(540,158,'SELECT YOUR CUSTOMER',58,'#ffd84a','middle')+(blink?mono(1010,158,'P1',40,PINK,'end'):'');
+  s+='<rect x="0" y="70" width="1080" height="130" fill="'+INK+'"/>'+mono(540,158,TH.header,58,'#ffd84a','middle')+(blink?mono(1010,158,'P1',40,PINK,'end'):'');
   s+=mono(70,158,'◀',40,'#fff')+mono(1000-90,158,'',40,'#fff');
   // which class is featured
   const k=st.cls, all=st.cls==='all';
@@ -92,10 +94,10 @@ window.frame=function(st){
     s+='<circle cx="150" cy="'+(150+bob)+'" r="112" fill="#fff" stroke="'+INK+'" stroke-width="9"/>'+emo(150,150+bob,c.icon,140);
     const nsz=Math.min(74,560/(c.name.length*0.74));
     s+=mono(300,86,'THE',34,INK)+big(298,166,c.name,nsz,INK,'start');
-    const stats=[['SPEED',c.speed],['PATIENCE',c.patience],['CHAOS',c.chaos]];
+    const stats=[[TH.stats[0],c.speed],[TH.stats[1],c.patience],[TH.stats[2],c.chaos]];
     stats.forEach(([lab,v],i)=>{ const y=330+i*110, p=eob(cl((age-0.35-i*0.15)/0.6),1.2);
       s+=mono(60,y+38,lab,36,INK)+'<rect x="330" y="'+y+'" width="500" height="50" rx="12" fill="#eee6d4" stroke="'+INK+'" stroke-width="6"/>';
-      const fw=Math.max(0,490*v/100*p); if(fw>0) s+='<rect x="335" y="'+(y+5)+'" width="'+fw+'" height="40" rx="8" fill="'+(lab==='CHAOS'?PINK:'#3ec46d')+'"/>';
+      const fw=Math.max(0,490*v/100*p); if(fw>0) s+='<rect x="335" y="'+(y+5)+'" width="'+fw+'" height="40" rx="8" fill="'+(i===2?PINK:'#3ec46d')+'"/>';
       for(let j=1;j<10;j++) s+='<line x1="'+(330+j*50)+'" y1="'+(y+6)+'" x2="'+(330+j*50)+'" y2="'+(y+44)+'" stroke="'+INK+'" stroke-width="2" opacity=".25"/>'; });
     // tier stamp
     const sa=age-1.0; if(sa>0){ const sc=1+2.2*(1-eob(cl(sa/0.3),1.1)); s+='<g transform="translate(790,610) rotate(-12) scale('+sc+')" opacity="'+cl(sa/0.12)+'"><circle r="92" fill="'+c.tierColor+'" stroke="'+INK+'" stroke-width="10"/>'+big(0,40,c.tier,120,'#fff','middle','stroke="'+INK+'" stroke-width="8" paint-order="stroke"')+'</g>'; }
@@ -105,7 +107,7 @@ window.frame=function(st){
     // mystery card for intro/ending
     const pulse=1+0.04*Math.sin(t*6);
     s+='<g transform="translate(540,1215) scale('+pulse+')"><rect x="-436" y="-339" width="900" height="690" rx="40" fill="'+INK+'"/><rect x="-450" y="-355" width="900" height="690" rx="40" fill="#fff" stroke="'+INK+'" stroke-width="10"/>';
-    if(all){ s+=big(0,-130,'WHICH ONE',96,INK)+big(0,-20,'ARE YOU?',96,PINK)+mono(0,120,'COMMENT YOUR CLASS',44,INK,'middle')+emo(0,230,'👇',110); }
+    if(all){ s+=big(0,-130,'WHICH ONE',96,INK)+big(0,-20,'ARE YOU?',96,PINK)+mono(0,120,TH.ask,44,INK,'middle')+emo(0,230,'👇',110); }
     else { s+=big(0,90,'?',360,INK)+mono(0,250,'CHOOSE WISELY',42,PINK,'middle'); }
     s+='</g>';
   }

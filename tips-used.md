@@ -10,3 +10,4 @@
 - Part 8 (speedrun 3): ask for sauces when you order; pull up close to the speaker; read rewards codes at the speaker; pick the right mobile pickup spot; check the app for deals; fresh fries take a few extra minutes.
 - Part 9 (speedrun 4): window down before you pull up; say "that's it" when done; listen to the read-back; line your window up with ours; use the kiosk if the lobby's packed; a $100 bill for a $5 order (we may not have change).
 - Part 10 (customer classes): Speedrunner (S), Menu Reader (look while in line), Coupon Wizard (check dates), "What's good here?" (fine, not at rush hour), Sauce Collector (some stores charge for extras).
+- Part 11 (worker classes): asked to repeat at the speaker, say it slower not louder; say allergies when you order, not at the window; count your change before you drive off; spilled something, just tell us; great service, tell the manager.

@@ -1,0 +1,156 @@
+{
+ "renderer": "select",
+ "theme": {
+  "bg": [
+   "#6fe3d2",
+   "#2a8ff0"
+  ],
+  "base": "#3fb8e0",
+  "dots": "#1d6fc4",
+  "accent": "#ff5a1f",
+  "header": "SELECT YOUR WORKER",
+  "stats": [
+   "SPEED",
+   "MULTITASK",
+   "STRESS"
+  ],
+  "ask": "WORKERS: COMMENT YOURS"
+ },
+ "classes": [
+  {
+   "name": "HEADSET HERO",
+   "icon": "🎧",
+   "color": "#ffd84a",
+   "tier": "A",
+   "tierColor": "#3ec46d",
+   "speed": 85,
+   "patience": 95,
+   "chaos": 70
+  },
+  {
+   "name": "GRILL MASTER",
+   "icon": "🔥",
+   "color": "#ff8a5c",
+   "tier": "S",
+   "tierColor": "#ff2e88",
+   "speed": 90,
+   "patience": 80,
+   "chaos": 60
+  },
+  {
+   "name": "WINDOW NINJA",
+   "icon": "🥷",
+   "color": "#b388ff",
+   "tier": "A",
+   "tierColor": "#3ec46d",
+   "speed": 98,
+   "patience": 60,
+   "chaos": 40
+  },
+  {
+   "name": "LOBBY GUARDIAN",
+   "icon": "🧹",
+   "color": "#7be07b",
+   "tier": "S",
+   "tierColor": "#ff2e88",
+   "speed": 55,
+   "patience": 85,
+   "chaos": 30
+  },
+  {
+   "name": "SHIFT MANAGER",
+   "icon": "📋",
+   "color": "#ffffff",
+   "tier": "S",
+   "tierColor": "#ff2e88",
+   "speed": 75,
+   "patience": 99,
+   "chaos": 90
+  }
+ ],
+ "slides": [
+  {
+   "t": "Every fast food crew<br>has *these 5 workers.*",
+   "tag": "PART 11",
+   "instant": true,
+   "sticker": "🍔"
+  },
+  {
+   "t": "Workers:<br>*which one<br>are you?*",
+   "tag": "PART 11",
+   "punch": true,
+   "sticker": "👀"
+  },
+  {
+   "t": "*The Headset Hero.*<br>Orders and payments<br>at once.",
+   "tag": "CLASS 1/5",
+   "cls": 0
+  },
+  {
+   "t": "Asked to repeat?<br>*Say it slower,*<br>not louder.",
+   "tag": "CLASS 1/5",
+   "cls": 0,
+   "tip": true
+  },
+  {
+   "t": "*The Grill Master.*<br>Ten tickets.<br>Zero panic.",
+   "tag": "CLASS 2/5",
+   "cls": 1
+  },
+  {
+   "t": "Allergy?<br>*Say it when<br>you order.*",
+   "tag": "CLASS 2/5",
+   "cls": 1,
+   "tip": true
+  },
+  {
+   "t": "*The Window Ninja.*<br>Bag, drink, change.<br>Gone.",
+   "tag": "CLASS 3/5",
+   "cls": 2
+  },
+  {
+   "t": "Count your change<br>*before you drive off.*",
+   "tag": "CLASS 3/5",
+   "cls": 2,
+   "tip": true
+  },
+  {
+   "t": "*The Lobby Guardian.*<br>Tables, trash,<br>mystery spills.",
+   "tag": "CLASS 4/5",
+   "cls": 3
+  },
+  {
+   "t": "Spilled something?<br>*Just tell us.*",
+   "tag": "CLASS 4/5",
+   "cls": 3,
+   "tip": true
+  },
+  {
+   "t": "*The Shift Manager.*<br>Everywhere at once.",
+   "tag": "CLASS 5/5",
+   "cls": 4,
+   "punch": true,
+   "sticker": "😳"
+  },
+  {
+   "t": "Great service?<br>*Tell the manager.*",
+   "tag": "CLASS 5/5",
+   "cls": 4,
+   "tip": true,
+   "sticker": "💖"
+  },
+  {
+   "t": "Workers, comment<br>*your class.*",
+   "tag": "COMMENT BELOW",
+   "cls": "all",
+   "sticker": "💬"
+  },
+  {
+   "t": "Follow. *Speedrun<br>level 5* is next.",
+   "tag": "PART 12 SOON",
+   "cls": "all",
+   "confetti": true,
+   "punch": true
+  }
+ ]
+}

@@ -67,6 +67,10 @@ per-slide durations from `DURS` like the others.
 8. YouTube: `youtube_upload_video` with the raw GitHub link above, `privacy_status: public`,
    `made_for_kids: false`, a title ending in `(pt NN) #shorts`, and a short description.
    (Windsor's own media links are refused by YouTube's upload; the GitHub link is the one to use.)
+   **Windsor's free plan allows only 1 YouTube upload a day** (resets at midnight Pacific). The daily
+   run uses it. Saturday's extra and experiment runs post to Instagram only and leave the YouTube
+   upload to the owner (write "owner to upload" in `log.md`), unless the plan is upgraded.
+   Never use YouTube uploads for tests.
 9. Add the part to `log.md` (date, topic, format, Instagram media id, YouTube video id) and its tips
    to `tips-used.md`; commit and push.
 10. Finish with a short report: what was posted, links, and the latest stats in one table.

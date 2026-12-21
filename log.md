@@ -13,12 +13,15 @@
 | 8 | 2026-12-20 | Speedrun level 3 | game | 18151275040573289 | cdV9v5SyuSY | How to speedrun a fast food order: Level 3 🎮 (pt 8) #shorts |
 | 9 | 2026-12-20 | Speedrun level 4 | game | 18120993584036203 | g9-Vl3_ecDo | How to speedrun a fast food order: Level 4 🎮 (pt 9) #shorts |
 | 10 | 2026-12-20 | 5 kinds of drive-thru customers | select | 18031342301924390 | DrjaM3Oz8ck | The 5 kinds of drive-thru customers 🚗 Which one are you? (pt 10) #shorts |
+| 11 | 2026-12-20 | 5 kinds of fast food workers (worker classes) | select (teal theme) | 18125769491066977 | NOT POSTED (see notes) | The 5 kinds of fast food workers 🎧 Which one are you? (pt 11) #shorts |
 
 | test | 2026-12-20 | private upload test (safe to delete) | - | - | F49ks19sbOk | Upload test (private) - safe to delete |
 
 Notes
 - Parts 1-5 and 7 on Instagram have an AI voiceover; part 6 on Instagram is the owner's own silent cut.
 - Part 10 teased "worker classes" as part 11.
+- Part 11 (2026-12-20 run): Instagram posted (reel DhMHsW-ToLX; the post call timed out but went through, so no retry). YouTube NOT posted: Windsor free plan allows 1 YouTube upload a day and it was used up; also the push to GitHub was refused (repo not attached to the scheduled session, no add_repo tool), so there was no raw GitHub link. Upload media/pt11.mp4 to YouTube with the title above. pt11 teases speedrun level 5 as part 12.
+- select renderer now takes an optional `theme` (bg, base, dots, accent, header, stats, ask).
 - Parts 8-10 were uploaded to YouTube by the owner from the app; titles were set afterwards.
 
 # Experiments
