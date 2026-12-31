@@ -1,0 +1,15 @@
+{
+ "renderer": "skit",
+ "slides": [
+  {"scene":"split","t":"Same complaint.<br>*Two restaurants.*","instant":true,"leftMood":"flat","rightMood":"sad","left":"$6 MEAL","right":"$200 MEAL"},
+  {"scene":"fast","who":"customer","t":"Um, this is *cold.*","mood":"angry","prop":"burger","label":"$6 MEAL","sfx":"beep"},
+  {"scene":"fast","who":"server","t":"So's the ice cream.<br>*Want a new one?*","mood":"flat","prop":"burger","propHold":true,"label":"$6 MEAL"},
+  {"scene":"fine","who":"customer","t":"Excuse me.<br>This is *cold.*","mood":"angry","prop":"bowl","label":"$200 MEAL","sfx":"ding"},
+  {"scene":"fine","who":"server","t":"I am *devastated.*","mood":"sad","prop":"bowl","propHold":true,"label":"$200 MEAL","punch":true,"tail":0.45},
+  {"scene":"fast","who":"server","t":"New one.<br>*Careful, it's hot.*","mood":"flat","prop":"hotburger","label":"40 SECONDS LATER","sfx":"thud"},
+  {"scene":"fine","who":"server","t":"The chef has apologized.<br>To you, *and to the spoon.*","mood":"sad","prop":"cloche","label":"40 MINUTES LATER","sfx":"ding"},
+  {"scene":"fine","who":"customer","t":"It's *STILL* cold!","say":"It's still cold!","mood":"shock","prop":"soup","punch":true,"sfx":"thud"},
+  {"scene":"fine","who":"server","t":"Madam...<br>*it's gazpacho.*","say":"Madam. It's gaspacho.","mood":"smug","prop":"soup","propHold":true,"tail":0.6},
+  {"scene":"split","t":"Who gets *your tip?*<br>Follow for round 2.","say":"Who gets your tip? Follow for round two.","leftMood":"happy","rightMood":"smug","left":"$6 MEAL","right":"$200 MEAL"}
+ ]
+}

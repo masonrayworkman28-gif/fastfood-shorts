@@ -28,3 +28,11 @@ Notes
 
 | # | Posted | Topic | Renderer | Instagram media id | YouTube video id | Results a week later (views / avg watch / skip) |
 |---|---|---|---|---|---|---|
+
+# Service skits (from 2026-12-31, Instagram only)
+
+| # | Posted | Topic | Structure | Instagram media id | Results (views / avg watch / skip) |
+|---|---|---|---|---|---|
+| sk01 | not posted yet | Same complaint, $6 vs. $200 meal (gazpacho) | same X, two restaurants | | |
+
+Note: parts 12-22 and experiment x01 were posted by scheduled runs that did not push, so they are missing from this log.

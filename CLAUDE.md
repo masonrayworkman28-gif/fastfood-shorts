@@ -1,11 +1,55 @@
-# Fast food Shorts: how this channel runs
+# Service skits: how this channel runs
 
-This repo makes and posts short vertical videos (YouTube Shorts and Instagram Reels) for a
-channel about fast food etiquette and what it's like working in fast food, told by someone who
-works there now (about 8 months as of December 2026). Read `channel.md` and `voice.md` before writing anything.
+**CURRENT DIRECTION (owner's decision, 2026-12-30). This section overrides anything older below.**
 
-The owner chose **fully automatic daily posting**: a scheduled session makes the next part and
-posts it to both platforms without asking first. TikTok is posted by the owner by hand.
+- The speedrun series is **over**. Do not make "Speedrun level N", power-up tip lists or "part N" videos.
+- The channel is now **entertaining customer service skits**: mostly fast food and casual / fine
+  dining, sometimes other service jobs. Faceless: cartoon characters with AI voices.
+- Post to **Instagram only**. YouTube is on hold: do not upload there until the owner says so.
+  TikTok is posted by the owner by hand.
+- Posting is automatic, without asking first.
+
+## Service skits (`skit` renderer, files `parts/skNN.json`, `parts/skNN-caption.txt`, `media/skNN.mp4`)
+
+Example: `parts/sk01.json`. The keys are listed at the top of `renderers/skit.js`; the characters and
+their voices are in `renderers/skit-cast.json`. Build with `bin/make.sh parts/skNN.json`.
+
+What makes one good:
+- **Hook first.** Line 1 is on screen in the first frame (`"instant": true`), is 7 words or fewer, and
+  sets up a conflict or a question. No intro, no greeting.
+- **18-28 seconds, 8-11 lines.** One or two short sentences a line. Something changes every 1.5-3
+  seconds: speaker, set, prop, label or mood. Use `punch` on two lines at most.
+- **Escalate, then twist.** Each exchange is more absurd than the last. The best joke is second to
+  last and changes how the earlier lines look (sk01: the cold dish was gazpacho all along).
+- **End** with a question people will argue about plus "Follow for ...", on a split shot like the
+  opening one so the video loops.
+- Funny to workers *and* customers. The joke is the situation, never someone's race, accent, body,
+  age, gender, disability or income. No slurs, no swearing, nothing sexual.
+- Skits are fiction. Never say or hint that one really happened to the owner.
+- Write new jokes. Do not copy a known skit, creator, film or show.
+- Captions: hook line, one joke, the question, "Follow for ...", 5-7 hashtags. No "part N".
+
+Rotate these so two days in a row never share a structure:
+1. **Same X, two restaurants** (signature, about every third post): birthday song, spilled drink, closing
+   time, "is this gluten free?", wrong order, asking for the check, "I know the owner".
+2. **One customer, getting worse**: "No ice", then an ever stranger order until the cashier breaks.
+3. **What they say vs. what they think**: use `think` on the second line of each pair.
+4. **One phrase that ends a shift**: "We're all separate", "We're ready to order" (they are not).
+5. **He sent the wine back. He picked the wine.** One long fine dining scene with one twist.
+6. **Other service jobs**: phone support, returns desk, hotel front desk. Draw a new set in `skit.js`.
+
+Before posting, look at a frame of **every line**, not only `contact.jpg`: no text over a face, nothing cut
+off. If a word is misread, spell it by sound in `say` (sk01 uses "gaspacho").
+
+**Next number:** the highest `skNN` in `parts/`, checked against the latest Instagram captions and
+`get_action_history` (uploads are named `skNN.mp4`), because some past runs could not push. Never reuse a hook
+that is already on Instagram.
+
+**Stats at the switch** (30 Dec 2026, Instagram): speedruns mostly 100-160 views, but the last three got 9, 33 and
+101. The best post was a non-speedrun, "Kitchen slang, decoded": 170 views, 14.3 s average watch, 33% skips.
+Aim to beat 40% skips and 14 s average watch.
+
+---
 
 ## Content rules (these matter more than the schedule)
 
@@ -36,7 +80,8 @@ posts it to both platforms without asking first. TikTok is posted by the owner b
 
 | renderer | look | use for | example |
 |---|---|---|---|
-| `game` | neon side-scroller, power-ups, boss (`"boss": true` clock, `"phone"`, `"bill"`), bonus level | "Speedrun level N" tip lists | `parts/pt09.json` |
+| `skit` | cartoon server vs. customer, talking | **the current series** | `parts/sk01.json` |
+| `game` | (retired) neon side-scroller, power-ups, boss (`"boss": true` clock, `"phone"`, `"bill"`), bonus level | "Speedrun level N" tip lists | `parts/pt09.json` |
 | `select` | bright arcade character-select, class cards with stats and tiers | "N kinds of ...", "which one are you?" | `parts/pt10.json` |
 | `full` | dark text cards, soda-cup mascot reacting, scene strip | "things that make workers go ...really?" | `parts/pt05.json` |
 
@@ -46,6 +91,8 @@ New renderers are welcome when a format is getting stale; keep frames 1080x1920 
 per-slide durations from `DURS` like the others.
 
 ## Daily routine (what the scheduled session does)
+
+(Read `ptNN` as `skNN`, and skip every YouTube step while YouTube is on hold.)
 
 1. `bin/setup.sh` (installs the voice and downloads its model).
 2. Read `log.md`, `tips-used.md`, and the last few `parts/*.json`.
@@ -90,6 +137,8 @@ Runs on the same day must not clash: always `git pull` before choosing the next 
 push right after writing the JSON so a later run sees it.
 
 ## Saturday experiment
+
+(Still runs, Instagram only while YouTube is on hold. It must not look like a skit or a speedrun.)
 
 The owner wants to find out which **other topics** get views. Once a week, post one video that is
 deliberately different from the series:

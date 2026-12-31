@@ -1,0 +1,9 @@
+{
+  "narrator": {"voice": "am_michael", "speed": 1.12},
+  "fast":   {"server":   {"voice": "am_puck",   "speed": 1.12, "skin": "#c98a5e", "hair": "#2a1a14", "style": "cap",   "top": "#e4362b", "trim": "#ffd23e"},
+             "customer": {"voice": "af_bella",  "speed": 1.12, "skin": "#f2c29b", "hair": "#8a3f1d", "style": "long",  "top": "#4b7bec", "trim": "#2f56b5"}},
+  "casual": {"server":   {"voice": "af_heart",  "speed": 1.15, "skin": "#8d5a3a", "hair": "#1d1412", "style": "bun",   "top": "#1f1f27", "trim": "#38b26c"},
+             "customer": {"voice": "am_eric",   "speed": 1.08, "skin": "#f0bf98", "hair": "#b98a4a", "style": "short", "top": "#f08a4b", "trim": "#c4622a"}},
+  "fine":   {"server":   {"voice": "bm_george", "speed": 0.95, "skin": "#f3cfae", "hair": "#1c1c22", "style": "slick", "top": "#16161c", "trim": "#ffffff"},
+             "customer": {"voice": "bf_emma",   "speed": 1.05, "skin": "#a86f48", "hair": "#241815", "style": "bob",   "top": "#7b2d52", "trim": "#f4e6c8"}}
+}
