@@ -19,8 +19,8 @@ What makes one good:
   sets up a conflict or a question. No intro, no greeting.
 - **18-28 seconds, 8-11 lines.** One or two short sentences a line. Something changes every 1.5-3
   seconds: speaker, set, prop, label or mood. Use `punch` on two lines at most.
-- **Escalate, then twist.** Each exchange is more absurd than the last. The best joke is second to
-  last and changes how the earlier lines look (sk01: the cold dish was gazpacho all along).
+- **Escalate, then twist.** Each exchange is more absurd than the last. The twist comes near the
+  end and changes how the earlier lines look (sk01: the cold dish was gazpacho all along).
 - **End** with a question people will argue about plus "Follow for ...", on a split shot like the
   opening one so the video loops.
 - Funny to workers *and* customers. The joke is the situation, never someone's race, accent, body,
@@ -28,6 +28,20 @@ What makes one good:
 - Skits are fiction. Never say or hint that one really happened to the owner.
 - Write new jokes. Do not copy a known skit, creator, film or show.
 - Captions: hook line, one joke, the question, "Follow for ...", 5-7 hashtags. No "part N".
+
+**The owner wants these FUNNIER and the voices more EXCITING (2026-12-30).** Match or beat sk01:
+- Write 10 or more candidate jokes, keep the best, cut any line that only sets a scene. Every server line is a
+  joke, not a polite reply. Specific beats general: "The spoon is being questioned", not "We're so sorry".
+- Contrast is the engine: one person deadpan, the other treating it as a disaster. Never both.
+- After the twist, add a **topper**: one more short joke nobody expects, such as a guest from the
+  other restaurant (`"cast": "fast"` in a fine scene: "I can microwave it.").
+- **Voice acting** comes from `mood` (`MOODS` in `tts/voice.py`): shock and angry shout and rise, sad sinks,
+  flat stays dry. Every skit needs at least 4 different moods, 2 shouted lines and 1 very dry one. Tune a line with
+  `pitch`, `bend`, `pace`, `drive`. Pitch outside 0.88-1.25 gets hard to understand.
+- **Sound:** music plays by itself. Use `sfx` on most lines and `"hush": true` (music stops) on the
+  punchline. `shake` + `rays` + `punch` go on the biggest shouts only, twice a skit at most.
+- Very short run-together phrases get mumbled ("Want a new one?"): write them out in full. If you can,
+  check `voice.wav` with speech recognition, since you cannot hear it.
 
 Rotate these so two days in a row never share a structure:
 1. **Same X, two restaurants** (signature, about every third post): birthday song, spilled drink, closing

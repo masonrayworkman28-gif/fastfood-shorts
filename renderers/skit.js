@@ -2,7 +2,9 @@
 // Usage: DURS=voice-durs.json node skit.js <slides.json> <framesdir>   (voice-env.json beside it moves the mouths)
 // Slide keys: scene fast|casual|fine|split, who server|customer (none = narrator), t (subtitle),
 //   say (spoken instead of t), mood flat|angry|sad|shock|smug|happy, prop (see PROPS, or an emoji),
-//   label (badge), think (thought bubble), punch (snap zoom), sfx ding|beep|thud, voice, speed, tail, left/right (split badges)
+//   label (badge), think (thought bubble), punch (snap zoom), shake, rays (manga burst), hush (music stops),
+//   cast (a guest from another set, e.g. "fast" in a fine scene), left/right (split badges), tail,
+//   sfx ding|beep|thud|boing|pop|scratch|crash|sting|crickets|tada, voice acting: pitch, bend, pace, drive, gain (tts/voice.py)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const RAW = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), slides = RAW.slides, OUT = process.argv[3], FPS = 30;
@@ -93,6 +95,7 @@ function lib(CAST) {
   }
   const counter = sc => sc === 'fast' ? R(-60, 1290, 1200, 760, 0, '#e4362b') + R(-60, 1290, 1200, 46, 0, '#fff6e0') : sc === 'casual' ? R(-60, 1290, 1200, 760, 0, '#6b3d22') + R(-60, 1290, 1200, 46, 0, '#8d5530') : R(-60, 1290, 1200, 760, 0, '#f6f1e6') + P('M-60,1336 q100,60 200,0 t200,0 t200,0 t200,0 t200,0 t200,0', 'none', 6, '#cfc5ae');
   const prop = (p, t, lu) => { if (!p) return ''; const d = (1 - eob(lu / .3)) * -60; return `<g transform="translate(540,${1312 + d})">` + (PROPS[p] ? PROPS[p](t) : T(0, -10, p, 220, '#fff')) + '</g>'; };
+  const rays = t => `<g transform="translate(540,800) rotate(${Math.floor(t * 12) * 7})" opacity=".85">` + [...Array(18)].map((_, i) => `<polygon points="0,0 -90,-1700 90,-1700" fill="${i % 2 ? '#fff' : '#ff4d4d'}" transform="rotate(${i * 20})"/>`).join('') + '</g>';
   const LABEL = { fast: ['#e4362b', '#fff'], casual: ['#38a86a', '#fff'], fine: ['#c9a24d', INK] };
   window.frame = s => {
     const { t, lu, amp } = s; let o = '';
@@ -104,9 +107,9 @@ function lib(CAST) {
       o += `<g transform="translate(230,300) rotate(-5) scale(${p})">` + badge(0, 0, s.left || '$6 MEAL', ...LABEL[L], 60) + `</g><g transform="translate(232,1190) rotate(-5) scale(${p})">` + badge(0, 0, s.right || '$200 MEAL', ...LABEL[Rr], 60) + '</g>';
     } else {
       const z = 1 + .05 * (lu / s.dur) + (s.punch ? .22 * eob(lu / .18) : 0);
-      o += `<g transform="translate(540,800) scale(${z}) translate(-540,-800)">` + set(s.scene, t) + `<g transform="translate(540,810) scale(${s.who === 'customer' ? -1.12 : 1.12},1.12)">`;
+      o += `<g transform="translate(540,800) scale(${z}) translate(-540,-800) translate(${s.shake ? Math.sin(t * 71) * 16 * Math.max(.25, 1 - lu * 1.6) : 0},${s.shake ? Math.cos(t * 57) * 12 * Math.max(.25, 1 - lu * 1.6) : 0})">` + set(s.scene, t) + (s.rays ? rays(t) : '') + `<g transform="translate(540,810) scale(${s.who === 'customer' ? -1.12 : 1.12},1.12)">`;
       // text on uniforms must not be mirrored: only customers (no text) are flipped
-      o += person(s.scene, s.who || 'server', s.mood || 'flat', t, amp, !!s.who && !s.think) + '</g>' + counter(s.scene) + prop(s.prop, t, s.propHold ? 9 : lu) + '</g>';
+      o += person(s.cast || s.scene, s.who || 'server', s.mood || 'flat', t, amp, !!s.who && !s.think) + '</g>' + counter(s.scene) + prop(s.prop, t, s.propHold ? 9 : lu) + '</g>';
       if (s.label) o += badge(540, 232, s.label, ...LABEL[s.scene], 58);
       if (s.think) o += C(790, 480, 20, '#fff', 6) + C(840, 420, 32, '#fff', 6) + T(900, 400, '💭', 130, '#fff');
     }
