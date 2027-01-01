@@ -5,7 +5,7 @@
    "leftMood": "flat", "rightMood": "angry", "rightScene": "fast", "rightWho": "customer", "rightProp": "water", "left": "HOUR 8", "right": "FREE WATER", "sfx": "thud"},
   {"scene": "fast", "who": "server", "t": "Okay.<br>*I'll tell the lake.*", "say": "Okay. I will tell the lake.", "pace": 0.9, "mood": "flat", "prop": "water", "label": "FREE WATER", "sfx": "beep"},
   {"scene": "fast", "who": "customer", "t": "I want it<br>*WELL DONE!*", "say": "I want it well done!", "mood": "shock", "prop": "water", "propHold": true, "label": "FREE WATER", "punch": true, "shake": true, "rays": true, "sfx": "sting"},
-  {"scene": "fast", "who": "server", "t": "Ma'am, *that's steam.*", "say": "Mam, that is steam.", "propX": 890, "pace": 0.95, "mood": "smug", "prop": "hotwater", "label": "STILL FREE", "sfx": "boing"},
+  {"scene": "fast", "who": "server", "t": "Ma'am, that's<br>*just steam.*", "say": "Ma'am, that's just steam.", "propX": 890, "pace": 0.9, "pitch": 1.0, "bend": -0.05, "mood": "smug", "prop": "hotwater", "label": "STILL FREE", "sfx": "boing"},
   {"scene": "fast", "who": "customer", "t": "Split it on<br>*FOUR CARDS!*", "say": "Split it on four cards!", "mood": "angry", "prop": "cards", "label": "TOTAL: $0.00", "shake": true, "sfx": "crash"},
   {"scene": "fast", "who": "server", "t": "Ma'am...<br>*who hurt you?*", "say": "Mam, who hurt you?", "pace": 0.88, "pitch": 0.98, "mood": "flat", "prop": "cards", "propHold": true, "label": "TOTAL: $0.00", "hush": true, "tail": 0.4},
   {"scene": "fast", "who": "customer", "t": "I'm a *waitress.*<br>It's my day off.", "say": "I'm a waitress. It's my day off.", "mood": "sad", "prop": "water", "hush": true, "sfx": "crickets", "tail": 0.45},
