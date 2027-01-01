@@ -2,7 +2,9 @@
 // Usage: DURS=voice-durs.json node skit.js <slides.json> <framesdir>   (voice-env.json beside it moves the mouths)
 // Slide keys: scene fast|casual|fine|split, who server|customer (none = narrator), t (subtitle),
 //   say (spoken instead of t), mood flat|angry|sad|shock|smug|happy, prop (see PROPS, or an emoji),
-//   label (badge), think (thought bubble), punch (snap zoom), shake, rays (manga burst), hush (music stops),
+//   propX (540 = centre; 880 keeps steam off the face), label (badge), think (thought bubble), punch (snap zoom), shake, rays (manga burst), hush (music stops),
+//   split can also take leftWho/rightWho (server|customer), leftScene/rightScene and rightProp; on a split, `who` talks
+// Env: JOBS = pages drawing at once (default 4), ONLY=mid draws one frame per line into <framesdir> for a quick look
 //   cast (a guest from another set, e.g. "fast" in a fine scene), left/right (split badges), tail,
 //   sfx ding|beep|thud|boing|pop|scratch|crash|sting|crickets|tada, voice acting: pitch, bend, pace, drive, gain (tts/voice.py)
 const { chromium } = require('playwright');
@@ -35,6 +37,10 @@ function lib(CAST) {
     steak: () => R(-240, -22, 480, 30, 15, '#fff') + P('M-150,-28 q-10,-80 90,-80 q160,0 210,50 q10,30 -20,30 z', '#8a4a2c') + P('M-80,-80 l30,40 M-10,-88 l30,46 M60,-80 l26,38', 'none', 9),
     wine: () => R(-60, -14, 120, 18, 9, '#dfe6ee') + P('M0,-14 v-110', 'none', 14, '#dfe6ee') + P('M-75,-290 h150 q10,166 -75,166 t-75,-166 z', '#ffffff55') + P('M-72,-230 h144 q-4,104 -72,104 t-72,-104 z', '#8e1f3c', 5),
     receipt: () => P('M-90,-10 v-290 l22,16 23,-16 22,16 23,-16 22,16 23,-16 22,16 23,-16 v290 z', '#fff') + [0, 1, 2, 3].map(i => P(`M-60,${-230 + i * 42} h${i == 3 ? 70 : 120}`, 'none', 9, '#8b8797')).join(''),
+    water: () => P('M-85,-250 h170 l-20,250 h-130 z', '#ffffff88') + P('M-79,-185 h158 l-15,178 h-128 z', '#6cc4ff', 5) + P('M-50,-150 l8,100', 'none', 12, '#fff'),
+    icewater: () => PROPS.water() + R(-50, -215, 52, 52, 10, '#e8f8ff', 6) + R(8, -205, 52, 52, 10, '#e8f8ff', 6) + R(-22, -165, 50, 50, 10, '#e8f8ff', 6),
+    hotwater: t => '<g transform="translate(0,-170)">' + steam(t, 0) + '</g>' + PROPS.water(),
+    cards: () => [['#e4362b', -24], ['#ffd23e', -8], ['#38a86a', 8], ['#4b7bec', 24]].map(([f, a], i) => `<g transform="translate(${-105 + i * 70},0) rotate(${a})">` + R(-70, -220, 140, 210, 16, f) + R(-70, -185, 140, 34, 0, INK, 0) + '</g>').join(''),
     cup: () => P('M-80,-240 h160 l-22,240 h-116 z', '#fff') + P('M-74,-170 h148 l-8,80 h-132 z', '#e4362b', 5) + R(-92, -262, 184, 28, 12, '#efe9dc') + P('M20,-262 l26,-110', 'none', 16, '#e4362b'),
     fries: () => [-70, -42, -14, 14, 42, 70].map((x, i) => R(x - 13, -250 - (i % 3) * 22, 26, 170, 5, '#ffcf4a', 6)).join('') + P('M-100,-170 q100,50 200,0 l-20,170 h-160 z', '#e4362b'),
     menu: () => R(-130, -300, 260, 300, 14, '#7b2d52') + R(-100, -262, 200, 70, 8, '#f4e6c8', 5) + T(0, -212, 'MENU', 46, INK),
@@ -94,22 +100,22 @@ function lib(CAST) {
     return s;
   }
   const counter = sc => sc === 'fast' ? R(-60, 1290, 1200, 760, 0, '#e4362b') + R(-60, 1290, 1200, 46, 0, '#fff6e0') : sc === 'casual' ? R(-60, 1290, 1200, 760, 0, '#6b3d22') + R(-60, 1290, 1200, 46, 0, '#8d5530') : R(-60, 1290, 1200, 760, 0, '#f6f1e6') + P('M-60,1336 q100,60 200,0 t200,0 t200,0 t200,0 t200,0 t200,0', 'none', 6, '#cfc5ae');
-  const prop = (p, t, lu) => { if (!p) return ''; const d = (1 - eob(lu / .3)) * -60; return `<g transform="translate(540,${1312 + d})">` + (PROPS[p] ? PROPS[p](t) : T(0, -10, p, 220, '#fff')) + '</g>'; };
+  const prop = (p, t, lu, x = 540) => { if (!p) return ''; const d = (1 - eob(lu / .3)) * -60; return `<g transform="translate(${x},${1312 + d})">` + (PROPS[p] ? PROPS[p](t) : T(0, -10, p, 220, '#fff')) + '</g>'; };
   const rays = t => `<g transform="translate(540,800) rotate(${Math.floor(t * 12) * 7})" opacity=".85">` + [...Array(18)].map((_, i) => `<polygon points="0,0 -90,-1700 90,-1700" fill="${i % 2 ? '#fff' : '#ff4d4d'}" transform="rotate(${i * 20})"/>`).join('') + '</g>';
   const LABEL = { fast: ['#e4362b', '#fff'], casual: ['#38a86a', '#fff'], fine: ['#c9a24d', INK] };
   window.frame = s => {
     const { t, lu, amp } = s; let o = '';
     if (s.scene === 'split') {
       const L = s.leftScene || 'fast', Rr = s.rightScene || 'fine';
-      const half = (sc, m, y, id) => `<clipPath id="${id}"><rect x="0" y="${y}" width="1080" height="960"/></clipPath><g clip-path="url(#${id})"><g transform="translate(0,${y - 330})">` + set(sc, t) + `<g transform="translate(540,${930}) scale(.92)">` + person(sc, 'server', m, t, 0, false) + '</g></g></g>';
-      o += half(L, s.leftMood || 'flat', 0, 'a') + half(Rr, s.rightMood || 'sad', 960, 'b') + R(-20, 948, 1120, 24, 0, INK, 0);
+      const half = (sc, m, y, id, w, pr) => `<clipPath id="${id}"><rect x="0" y="${y}" width="1080" height="960"/></clipPath><g clip-path="url(#${id})"><g transform="translate(0,${y - 330})">` + set(sc, t) + `<g transform="translate(${540 + (s.shake && s.who === w ? Math.sin(t * 71) * 14 : 0)},930) scale(.92)">` + person(sc, w, m, t, s.who === w ? amp : 0, s.who === w) + '</g>' + (pr ? `<g transform="translate(890,1275)">` + PROPS[pr](t) + '</g>' : '') + '</g></g>';
+      o += half(L, s.leftMood || 'flat', 0, 'a', s.leftWho || 'server') + half(Rr, s.rightMood || 'sad', 960, 'b', s.rightWho || 'server', s.rightProp) + R(-20, 948, 1120, 24, 0, INK, 0);
       const p = s.instant ? 1 : eob(lu / .25);
-      o += `<g transform="translate(230,300) rotate(-5) scale(${p})">` + badge(0, 0, s.left || '$6 MEAL', ...LABEL[L], 60) + `</g><g transform="translate(232,1190) rotate(-5) scale(${p})">` + badge(0, 0, s.right || '$200 MEAL', ...LABEL[Rr], 60) + '</g>';
+      o += `<g transform="translate(230,300) rotate(-5) scale(${p})">` + badge(0, 0, s.left || '$6 MEAL', ...LABEL[L], 60) + `</g><g transform="translate(${Math.max(232, (s.right || '').length * 20 + 70)},1190) rotate(-5) scale(${p})">` + badge(0, 0, s.right || '$200 MEAL', ...LABEL[Rr], 60) + '</g>';
     } else {
       const z = 1 + .05 * (lu / s.dur) + (s.punch ? .22 * eob(lu / .18) : 0);
       o += `<g transform="translate(540,800) scale(${z}) translate(-540,-800) translate(${s.shake ? Math.sin(t * 71) * 16 * Math.max(.25, 1 - lu * 1.6) : 0},${s.shake ? Math.cos(t * 57) * 12 * Math.max(.25, 1 - lu * 1.6) : 0})">` + set(s.scene, t) + (s.rays ? rays(t) : '') + `<g transform="translate(540,810) scale(${s.who === 'customer' ? -1.12 : 1.12},1.12)">`;
       // text on uniforms must not be mirrored: only customers (no text) are flipped
-      o += person(s.cast || s.scene, s.who || 'server', s.mood || 'flat', t, amp, !!s.who && !s.think) + '</g>' + counter(s.scene) + prop(s.prop, t, s.propHold ? 9 : lu) + '</g>';
+      o += person(s.cast || s.scene, s.who || 'server', s.mood || 'flat', t, amp, !!s.who && !s.think) + '</g>' + counter(s.scene) + prop(s.prop, t, s.propHold ? 9 : lu, s.propX) + '</g>';
       if (s.label) o += badge(540, 232, s.label, ...LABEL[s.scene], 58);
       if (s.think) o += C(790, 480, 20, '#fff', 6) + C(840, 420, 32, '#fff', 6) + T(900, 400, '💭', 130, '#fff');
     }
@@ -131,15 +137,21 @@ const html = `<!DOCTYPE html><html><head><style>html,body{margin:0;width:1080px;
 <script>(${lib.toString()})(${JSON.stringify(CAST)})</script></body></html>`;
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  const b = await chromium.launch(), page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  page.on('pageerror', e => { console.error(e); process.exit(1); });
-  await page.setContent(html); await page.evaluate(() => document.fonts.ready);
-  let cur = -1;
-  for (let f = 0; f < N; f++) {
-    const t = f / FPS; let i = slides.findIndex(s => t < s.start + s.dur - 1e-6); if (i < 0) i = slides.length - 1;
-    const s = slides[i]; if (i !== cur) { await page.evaluate(x => setup(x), s); cur = i; }
-    await page.evaluate(x => frame(x), { ...s, t, lu: t - s.start, amp: ENV[f] || 0 });
-    await page.screenshot({ path: path.join(OUT, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
-  }
+  const b = await chromium.launch();
+  const draw = async frames => {
+    const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+    page.on('pageerror', e => { console.error(e); process.exit(1); });
+    await page.setContent(html); await page.evaluate(() => document.fonts.ready);
+    let cur = -1;
+    for (const f of frames) {
+      const t = f / FPS; let i = slides.findIndex(s => t < s.start + s.dur - 1e-6); if (i < 0) i = slides.length - 1;
+      const s = slides[i]; if (i !== cur) { await page.evaluate(x => setup(x), s); cur = i; }
+      await page.evaluate(x => frame(x), { ...s, t, lu: t - s.start, amp: ENV[f] || 0 });
+      await page.screenshot({ path: path.join(OUT, `f${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 93 });
+    }
+  };
+  const all = process.env.ONLY === 'mid' ? slides.map(s => Math.floor((s.start + s.dur * .6) * FPS)) : [...Array(N).keys()];
+  const J = +process.env.JOBS || 4, n = Math.ceil(all.length / J);
+  await Promise.all([...Array(J)].map((_, j) => draw(all.slice(j * n, (j + 1) * n))));
   console.log(`skit: ${slides.length} lines, ${t0.toFixed(1)}s, ${N} frames`); await b.close();
 })();

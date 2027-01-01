@@ -1,0 +1,17 @@
+{
+ "renderer": "skit",
+ "slides": [
+  {"scene": "split", "who": "customer", "t": "This water is<br>*TOO WET!*", "say": "This water is too wet!", "instant": true, "mood": "angry", "cast": "fast", "shake": true,
+   "leftMood": "flat", "rightMood": "angry", "rightScene": "fast", "rightWho": "customer", "rightProp": "water", "left": "HOUR 8", "right": "FREE WATER", "sfx": "thud"},
+  {"scene": "fast", "who": "server", "t": "Okay.<br>*I'll tell the lake.*", "say": "Okay. I will tell the lake.", "pace": 0.9, "mood": "flat", "prop": "water", "label": "FREE WATER", "sfx": "beep"},
+  {"scene": "fast", "who": "customer", "t": "I want it<br>*WELL DONE!*", "say": "I want it well done!", "mood": "shock", "prop": "water", "propHold": true, "label": "FREE WATER", "punch": true, "shake": true, "rays": true, "sfx": "sting"},
+  {"scene": "fast", "who": "server", "t": "Ma'am, *that's steam.*", "say": "Mam, that is steam.", "propX": 890, "pace": 0.95, "mood": "smug", "prop": "hotwater", "label": "STILL FREE", "sfx": "boing"},
+  {"scene": "fast", "who": "customer", "t": "Split it on<br>*FOUR CARDS!*", "say": "Split it on four cards!", "mood": "angry", "prop": "cards", "label": "TOTAL: $0.00", "shake": true, "sfx": "crash"},
+  {"scene": "fast", "who": "server", "t": "Ma'am...<br>*who hurt you?*", "say": "Mam, who hurt you?", "pace": 0.88, "pitch": 0.98, "mood": "flat", "prop": "cards", "propHold": true, "label": "TOTAL: $0.00", "hush": true, "tail": 0.4},
+  {"scene": "fast", "who": "customer", "t": "I'm a *waitress.*<br>It's my day off.", "say": "I'm a waitress. It's my day off.", "mood": "sad", "prop": "water", "hush": true, "sfx": "crickets", "tail": 0.45},
+  {"scene": "fast", "who": "server", "t": "Somebody get her the<br>*GOOD ICE CUBES!*", "say": "Somebody get her the good ice cubes!", "pitch": 1.07, "bend": 0.1, "pace": 0.95, "mood": "shock", "prop": "icewater", "punch": true, "shake": true, "rays": true, "sfx": "tada"},
+  {"scene": "fast", "who": "server", "cast": "fine", "t": "Madam. Table nine says<br>*their water is wet.*", "say": "Madam. Table nine says their water is wet.", "mood": "sad", "prop": "icewater", "propHold": true, "label": "HER BOSS", "hush": true, "sfx": "ding", "tail": 0.45},
+  {"scene": "split", "t": "Do you tip on *free water?*<br>Follow for round 3.", "say": "Do you tip on free water? Follow for round three!",
+   "leftMood": "happy", "rightMood": "shock", "rightScene": "fast", "rightWho": "customer", "rightProp": "icewater", "left": "HOUR 8", "right": "FREE WATER", "sfx": "pop"}
+ ]
+}

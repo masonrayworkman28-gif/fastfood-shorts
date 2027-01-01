@@ -33,6 +33,7 @@ Notes
 
 | # | Posted | Topic | Structure | Instagram media id | Results (views / avg watch / skip) |
 |---|---|---|---|---|---|
-| sk01 | not posted yet | Same complaint, $6 vs. $200 meal (gazpacho) | same X, two restaurants | | |
+| sk01 | 2026-12-31 | Same complaint, $6 vs. $200 meal (gazpacho) | same X, two restaurants | 18098911325193550 | 145 / 10.3 s / 41% (first day) |
+| sk02 | not posted yet | Free water sent back, $0 split on four cards (she is a waitress on her day off) | one customer, getting worse | | |
 
 Note: parts 12-22 and experiment x01 were posted by scheduled runs that did not push, so they are missing from this log.
